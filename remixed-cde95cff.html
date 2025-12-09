@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reshma M - Full-Stack Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 10px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            color: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #764ba2;
+        }
+
+        .summary {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .experience-item, .project-item, .education-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .experience-item:hover, .project-item:hover, .education-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .experience-item h3, .project-item h3, .education-item h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        .company, .duration, .degree {
+            color: #764ba2;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            margin-top: 10px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .description li {
+            margin-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 3px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .certifications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .cert-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .cert-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .cert-item strong {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-top: 30px;
+            color: #666;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .tagline {
+                font-size: 1em;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .skills-grid, .certifications {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RESHMA M</h1>
+            <p class="tagline">Full-Stack Developer | AI & Data Science Student</p>
+            <div class="contact-info">
+                <a href="tel:8072123939">📱 8072123939</a>
+                <a href="mailto:reshmamathavan80@gmail.com">✉️ reshmamathavan80@gmail.com</a>
+                <a href="https://linkedin.com/in/Reshma-mathavan" target="_blank">🔗 LinkedIn</a>
+                <span style="color: #666;">📍 Salem</span>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2>Professional Summary</h2>
+            <p class="summary">
+                Highly motivated Full-Stack Developer specializing in building fast, interactive, and scalable web and mobile 
+                applications. Proficient in React.js, Node.js, and Flutter, with solid experience in backend APIs, authentication 
+                mechanisms, and UI/UX best practices. Known for quick learning, problem-solving ability, and delivering 
+                polished, reliable solutions.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Education</h2>
+            <div class="education-item">
+                <h3>B.Tech in Artificial Intelligence and Data Science</h3>
+                <p class="degree">Excel Engineering College, Komarapalayam</p>
+                <p class="duration">2022 - 2026 | CGPA: 8.1/10</p>
+            </div>
+            <div class="education-item">
+                <h3>Higher Secondary (XII)</h3>
+                <p class="degree">St. Marys Hr. Sec. School, Mettur</p>
+                <p class="duration">2021 - 2022 | Percentage: 77%</p>
+            </div>
+            <div class="education-item">
+                <h3>Secondary School (X)</h3>
+                <p class="degree">St. Marys Hr. Sec. School, Mettur</p>
+                <p class="duration">2019 - 2020 | Percentage: 86.4%</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>💻 Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Dart</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🎨 Frontend Development</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">Tailwind</span>
+                        <span class="skill-tag">Bootstrap</span>
+                        <span class="skill-tag">Material UI</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>⚙️ Backend Development</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Express.js</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🗄️ Databases & Cloud</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">Supabase</span>
+                        <span class="skill-tag">Vercel</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🛠️ Tools & Platforms</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">Postman</span>
+                        <span class="skill-tag">Figma</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>📊 Data Visualization</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Weka</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Projects</h2>
+            
+            <div class="project-item">
+                <h3>Store Management System</h3>
+                <p class="description">
+                    Designed and developed a web-based application to streamline the tracking of incoming and outgoing 
+                    inventory machines within the Engineering Store, enhancing operational efficiency and inventory control.
+                </p>
+            </div>
+
+            <div class="project-item">
+                <h3>QueryBot - OCR Q&A Chatbot</h3>
+                <p class="description">
+                    QueryBot is an OCR-powered Q&A chatbot that extracts text from uploaded documents and answers user 
+                    queries based on the content, enabling efficient document understanding and quick information retrieval.
+                </p>
+            </div>
+
+            <div class="project-item">
+                <h3>Quick Mart</h3>
+                <p class="description">
+                    Quick Mart is an online grocery delivery application designed to simplify daily shopping by allowing users to 
+                    browse products, add items to their cart, and place orders from their mobile or web interface.
+                </p>
+            </div>
+
+            <div class="project-item">
+                <h3>Plant Disease Prediction Using AI</h3>
+                <p class="description">
+                    Helps farmers take timely action, improve crop yield, and reduce losses by providing accurate, real-time 
+                    predictions through a user-friendly dashboard or mobile interface using machine learning algorithms.
+                </p>
+            </div>
+
+            <div class="project-item">
+                <h3>E-Commerce Website</h3>
+                <p class="description">
+                    Developed a fully responsive and interactive eCommerce website using core web technologies to showcase 
+                    product listings, shopping cart functionality, and smooth user experience. Built interactive components like 
+                    image sliders, product filters, and modal pop-ups. Applied form validation for user input.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Internship Experience</h2>
+            
+            <div class="experience-item">
+                <h3>Java Developer Intern</h3>
+                <p class="company">CRESCENT INFOTECH, Erode</p>
+                <p class="duration">June 2024 - July 2024</p>
+                <ul class="description">
+                    <li>Optimized existing code by refactoring it to improve readability and maintainability</li>
+                    <li>Integrated object-oriented design and development techniques into projects to support usability goals</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Python Web Development Intern</h3>
+                <p class="company">DIGI NEXUZ, Coimbatore</p>
+                <p class="duration">June 2025</p>
+                <ul class="description">
+                    <li>Worked on Python-based web projects with focus on backend development</li>
+                    <li>Participated in team collaboration and code reviews</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Data Analytics Intern</h3>
+                <p class="company">TRAINING TRAINS, Erode</p>
+                <p class="duration">December 2024 - January 2025</p>
+                <ul class="description">
+                    <li>Learned how to analyze datasets and find useful patterns using tools like Excel, SQL, and Python</li>
+                    <li>Created dashboards and charts for better understanding of data</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Certifications</h2>
+            <div class="certifications">
+                <div class="cert-item">
+                    <strong>Introduction to MongoDB</strong>
+                    Database Management
+                </div>
+                <div class="cert-item">
+                    <strong>Java Programming</strong>
+                    TCDS Computer Education
+                </div>
+                <div class="cert-item">
+                    <strong>Introduction to Modern AI</strong>
+                    Cisco Networking Academy
+                </div>
+                <div class="cert-item">
+                    <strong>Python Programming</strong>
+                    GUVI FutureSkills
+                </div>
+                <div class="cert-item">
+                    <strong>Python for Data Analysis</strong>
+                    Great Learning
+                </div>
+                <div class="cert-item">
+                    <strong>Cloud Computing Foundation</strong>
+                    Wipro TalentNext
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Reshma M. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Building scalable solutions with passion and precision</p>
+        </footer>
+    </div>
+</body>
+</html>
